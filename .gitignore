@@ -1,0 +1,4 @@
+/target
+/.idea
+/environment/database/postgres_data
+/environment/php_admin
