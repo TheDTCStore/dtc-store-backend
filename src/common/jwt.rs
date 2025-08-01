@@ -10,7 +10,6 @@ use jsonwebtoken::{
 };
 use serde::{Deserialize, Serialize};
 use std::env;
-use tracing::info;
 
 /// JWT中的负载内容
 #[derive(Debug, Serialize, Deserialize)]
