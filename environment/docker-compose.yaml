@@ -1,0 +1,35 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: dtc_postgres
+    restart: always
+    environment:
+      POSTGRES_DB: dtc_database
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./database/postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+  redis:
+    image: redis:7
+    container_name: dtc_redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - ./redis:/data
+  adminer:
+    image: adminer
+    container_name: dtc_adminer
+    restart: always
+    ports:
+      - "8900:8080"
+    depends_on:
+      - postgres
+volumes:
+  postgres_data:
+  redis_data:

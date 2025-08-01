@@ -4,7 +4,6 @@ mod objects;
 mod routes;
 mod service;
 
-use crate::common::jwt_middleware;
 use axum::middleware::from_fn;
 use axum::{Extension, Router};
 use dotenvy::from_filename;
@@ -15,6 +14,7 @@ use tokio::sync::Mutex;
 use tower::ServiceBuilder;
 use tower_http::trace::TraceLayer;
 use tracing_subscriber::EnvFilter;
+use crate::common::jwt_middleware;
 
 type RedisConn = Arc<Mutex<redis::aio::MultiplexedConnection>>;
 
