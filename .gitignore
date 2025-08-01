@@ -1,0 +1,4 @@
+/target
+/.idea
+/environment/database/postgres_data
+environment/database/postgres_data/base/1/112
